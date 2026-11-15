@@ -394,7 +394,7 @@ async function createUserRepo(req: any, res: any, store: any, login: string, bas
   }
   const existing = await sGetRepo(store, login, name);
   if (existing) {
-    sendJson(res, 422, { message: 'Validation Failed', errors: [{ resource: 'Repository', field: 'name', code: 'already_exists' }] });
+    sendJson(res, 422, { message: 'Validation Failed', errors: [{ resource: 'Repository', field: 'name', code: 'already_exists', message: 'name already exists on this account' }] });
     return true;
   }
   const rec = await sCreateRepo(store, login, name, {

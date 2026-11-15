@@ -32,12 +32,17 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.end(text);
 }
 
-/** The request URL, parsed against a placeholder origin; '/' when it does not parse. */
+/**
+ * The request URL, parsed against the request's own Host header so absolute URLs the surfaces
+ * hand back (pagination Link headers, resource url fields) stay on the origin the caller used;
+ * '/' against a placeholder host when it does not parse.
+ */
 function urlOf(req: IncomingMessage): URL {
+  const host = req.headers.host ?? 'entry';
   try {
-    return new URL(req.url ?? '/', 'http://entry');
+    return new URL(req.url ?? '/', `http://${host}`);
   } catch {
-    return new URL('/', 'http://entry');
+    return new URL('/', `http://${host}`);
   }
 }
 
